@@ -69,5 +69,98 @@ app working without a REST client, and calls the same in-memory store.
 ## Tests
 
 ```bash
-python -m pytest -v
+python -m pytest -v --ignore=tests/e2e
 ```
+
+
+## Assignment 4: End-to-End Testing
+
+### Prerequisites
+
+- Python 3.12 (recommended)
+- pip
+- Playwright for Python
+- Chromium
+- Docker Engine or Docker Desktop
+
+### Installing Dependencies
+
+Install the required Python dependencies:
+
+    python -m pip install -r requirements.txt
+
+Install the Chromium browser:
+
+    python -m playwright install chromium
+
+### Running E2E Tests Locally
+
+Start the Flask application:
+
+    python run.py
+
+In a separate terminal, run the E2E tests:
+
+    python -m pytest tests/e2e -v --headed
+
+The headed option allows the automated browser
+interactions to be observed while the tests execute.
+
+### E2E Test Scenarios
+
+Adam:
+- Successful outgoing stock transaction.
+- Transaction using a nonexistent product ID.
+
+Yuxuan:
+- Successful incoming stock transaction.
+- Adding a product with a required field missing.
+
+Each test creates its own test data and does not
+depend on data created by other tests.
+
+### Building the Docker Image
+
+From the inventory-management directory:
+
+    docker build -t cisc327-a4 .
+
+### Running the Docker Container
+
+Stop the local Flask server before running Docker.
+
+    docker run --rm --name cisc327-a4-container -p 5000:5000 cisc327-a4
+
+The application is accessible at:
+
+http://127.0.0.1:5000/
+
+Port 5000 inside the container is mapped to port
+5000 on the host computer.
+
+### Running E2E Tests Against Docker
+
+With the container running, execute:
+
+    python -m pytest tests/e2e -v --headed
+
+The same test files are used for local and Docker
+testing without modification.
+
+### Stopping the Docker Container
+
+    docker stop cisc327-a4-container
+
+Alternatively, press Ctrl+C in the terminal
+running the container.
+
+### Data Persistence
+
+The application stores all data in memory.
+Products, suppliers and transactions do not persist
+after the application or container stops.
+
+### Docker Hub
+
+- Adam: [Docker Hub repository URL]
+- Yuxuan: Docker image publication pending.
