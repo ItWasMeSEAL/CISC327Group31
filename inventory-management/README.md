@@ -69,7 +69,7 @@ app working without a REST client, and calls the same in-memory store.
 ## Tests
 
 ```bash
-python -m pytest -v
+python -m pytest -v --ignore=tests/e2e
 ```
 
 
@@ -163,5 +163,6 @@ after the application or container stops.
 ### Docker Hub
 
 - Adam: [Docker Hub repository URL]
+- Yuxuan: Docker image publication pending.
 - Yuxuan: [Docker Hub repository URL]
 
