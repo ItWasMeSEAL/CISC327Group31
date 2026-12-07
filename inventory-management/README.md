@@ -164,3 +164,5 @@ after the application or container stops.
 
 - Adam: [Docker Hub repository URL]
 - Yuxuan: Docker image publication pending.
+- Yuxuan: [Docker Hub repository URL]
+
